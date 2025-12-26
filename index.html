@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Mi Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0; padding: 0; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background-color: #000; 
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden; perspective: 1500px;
+        }
+
+        /* --- FONDO GIF ANIMADO --- */
+        .background-gif {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -5;
+            background-image: url('https://i.gifer.com/68g.gif');
+            background-size: cover; background-position: center center; background-repeat: no-repeat;
+            opacity: 0.8; 
+        }
+
+        /* --- ESTRELLAS CSS --- */
+        .stars-container { position: fixed; top:0; left:0; width: 100%; height: 100%; z-index: -4; pointer-events: none;}
+        .stars-sm { width: 1px; height: 1px; background: transparent; box-shadow: 12vw 15vh #fff, 34vw 88vh #fff, 86vw 12vh #fff, 21vw 55vh #fff, 67vw 43vh #fff, 9vw 91vh #fff, 48vw 22vh #fff, 76vw 76vh #fff, 33vw 33vh #fff, 92vw 49vh #fff, 55vw 95vh #fff, 18vw 62vh #fff, 2vw 2vh #fff, 81vw 28vh #fff, 60vw 10vh #fff, 44vw 66vh #fff; animation: twinkle 4s infinite ease-in-out; opacity: 0.8; }
+        .stars-md { width: 2px; height: 2px; background: transparent; box-shadow: 15vw 25vh #e6e6fa, 64vw 33vh #e6e6fa, 26vw 92vh #e6e6fa, 71vw 15vh #e6e6fa, 42vw 51vh #e6e6fa, 89vw 89vh #e6e6fa, 5vw 75vh #e6e6fa, 95vw 35vh #e6e6fa, 53vw 61vh #e6e6fa, 38vw 6vh #e6e6fa; animation: twinkle 6s infinite ease-in-out 1s; opacity: 0.9; }
+        .stars-lg { width: 3px; height: 3px; background: transparent; box-shadow: 25vw 35vh #fff, 74vw 43vh #fff, 36vw 82vh #fff, 81vw 25vh #fff, 52vw 61vh #fff; animation: twinkle 8s infinite ease-in-out 2s; }
+        @keyframes twinkle { 50% { opacity: 0.2; transform: scale(0.8); } }
+
+
+        /* --- CUERDA DE LUCES --- */
+        .light-rope { position: absolute; top: -10px; left: 0; width: 100%; height: 50px; display: flex; justify-content: flex-start; padding: 0; margin: 0; list-style: none; z-index: 5; pointer-events: none; overflow: hidden; white-space: nowrap; }
+        .light-rope li { position: relative; display: inline-block; margin: 0 15px; width: 12px; height: 20px; border-radius: 50%; background: #fff; animation: flash 1s infinite alternate; flex-shrink: 0; }
+        .light-rope li:before { content: ""; position: absolute; top: -5px; left: -20px; width: 40px; height: 10px; border-bottom: 2px solid #222; border-radius: 50%; }
+        .light-rope li:nth-child(4n+1) { background: #f00; animation-duration: 1.5s; box-shadow: 0 5px 20px 2px #f00; }
+        .light-rope li:nth-child(4n+2) { background: #0f0; animation-duration: 2.2s; box-shadow: 0 5px 20px 2px #0f0; }
+        .light-rope li:nth-child(4n+3) { background: #ff0; animation-duration: 1.8s; box-shadow: 0 5px 20px 2px #ff0; }
+        .light-rope li:nth-child(4n+4) { background: #00f; animation-duration: 1.2s; box-shadow: 0 5px 20px 2px #00f; }
+        @keyframes flash { 0% { opacity: 0.4; } 100% { opacity: 1; filter: brightness(1.5); } }
+
+        /* --- NIEVE ACUMULADA --- */
+        .snow-ground { position: fixed; bottom: -20px; left: 0; width: 100%; height: 100px; background: white; border-radius: 40% 60% 0 0; filter: blur(5px); z-index: 10; pointer-events: none; opacity: 0.95; box-shadow: 0 -10px 30px rgba(255,255,255,0.8); }
+
+        /* --- GATITO JUGANDO (AHORA ES UN BOTÓN) --- */
+        .cat-playing { 
+            position: fixed; 
+            bottom: 10px; 
+            right: 10px; 
+            width: 250px; 
+            height: auto; 
+            z-index: 150; 
+            /* CAMBIO IMPORTANTE: Permitir clicks y cambiar cursor */
+            pointer-events: auto; 
+            cursor: pointer;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+            transition: transform 0.2s;
+        }
+        /* Efecto al hacer click */
+        .cat-playing:active { transform: scale(0.9); }
+
+        /* --- NIEVE CAYENDO --- */
+        .snowflake { position: absolute; top: -20px; color: white; border-radius: 50%; pointer-events: none; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+
+        /* --- CARTA --- */
+        .book { position: relative; transform-style: preserve-3d; transition: transform 1s ease-in-out; cursor: pointer; box-shadow: 0 20px 50px rgba(0,0,0,0.7); z-index: 20; width: 600px; height: 800px; }
+        @media (max-width: 768px) { .book { width: 95vw; height: 85vh; max-width: none; } .light-rope { overflow: hidden; } .cat-playing { width: 90px; right: 5px; bottom: 5px; } }
+        .book.open { transform: translateX(50%); }
+        @media (max-width: 600px) { .book.open { transform: translateX(10%); } }
+
+        /* --- PÁGINAS --- */
+        .page { position: absolute; width: 100%; height: 100%; top: 0; left: 0; border-radius: 10px; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
+        .cover-leaf { position: absolute; width: 100%; height: 100%; top: 0; left: 0; transform-origin: left center; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); z-index: 20; }
+        .book.open .cover-leaf { transform: rotateY(-180deg); }
+
+        /* --- PORTADA --- */
+        .front-face {
+            background-color: #a81818; 
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 10px), url('https://www.transparenttextures.com/patterns/felt.png');
+            color: #fff;
+            border: 10px solid transparent;
+            border-image: repeating-linear-gradient(45deg, #fff, #fff 10px, #c62828 10px, #c62828 20px) 1;
+            box-shadow: inset 0 0 0 8px #FFD700, inset 0 0 40px rgba(0,0,0,0.5);
+            box-sizing: border-box; text-align: center; padding: 30px; position: relative;
+        }
+        .front-face::before { content: ''; position: absolute; top: 15px; left: 15px; width: 70px; height: 70px; background-image: url('https://cdn-icons-png.flaticon.com/512/6217/6217182.png'); background-size: contain; opacity: 0.9; filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5)); }
+        .front-face::after { content: ''; position: absolute; bottom: 15px; right: 15px; width: 70px; height: 70px; background-image: url('https://cdn-icons-png.flaticon.com/512/2386/2386990.png'); background-size: contain; opacity: 0.9; transform: scaleX(-1); filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.5)); }
+        .ribbon-center { position: absolute; top:0; height: 100%; width: 40px; background: rgba(183, 28, 28, 0.6); border-left: 2px dotted #FFD700; border-right: 2px dotted #FFD700; z-index: 0; }
+        .front-content { z-index: 2; position: relative; }
+        .front-face h1 { font-family: 'Mountains of Christmas', cursive; font-size: 6rem; margin: 15px 0; line-height: 0.9; color: #FFD700; text-shadow: 3px 3px 0px #8e0000, 0 0 15px rgba(255, 215, 0, 0.6); }
+        .click-hint { margin-top: 50px; background: rgba(255, 215, 0, 0.3); border: 2px solid #FFD700; padding: 10px 25px; border-radius: 30px; font-size: 1.3rem; animation: pulse 1.5s infinite; color: #FFD700; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        @keyframes pulse { 0%, 100% {opacity:0.7; transform: scale(1);} 50% {opacity:1; transform: scale(1.05);} }
+
+        /* --- FOTO --- */
+        .back-face { background: #fff; transform: rotateY(180deg); border: 5px solid #c62828; box-sizing: border-box; background-image: radial-gradient(#c62828 1px, transparent 1px); background-size: 15px 15px; }
+        .back-face img { width: 95%; height: 95%; object-fit: cover; border-radius: 8px; border: 4px solid white; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+        /* --- MENSAJE --- */
+        .inside-right { background-color: #fffcf5; z-index: 1; border: 1px solid #ddd; border-left: 5px solid #c62828; }
+        .message-box { width: 85%; height: 90%; text-align: center; overflow-y: auto; padding: 10px 20px; box-sizing: border-box; -webkit-overflow-scrolling: touch; }
+        .message-box::-webkit-scrollbar { width: 8px; } .message-box::-webkit-scrollbar-track { background: #f1f1f1; } .message-box::-webkit-scrollbar-thumb { background-color: #c62828; border-radius: 10px; }
+        .message-box h2 { font-family: 'Mountains of Christmas', cursive; color: #c62828; font-size: 3.5rem; margin-top: 0; border-bottom: 2px dotted #c62828; padding-bottom: 10px; }
+        .message-box p { color: #333; line-height: 1.6; font-size: 1.4rem; margin-bottom: 20px; }
+        #youtube-player-container { display: none; }
+
+    </style>
+</head>
+<body>
+
+    <div id="youtube-player-container"></div>
+    
+    <audio id="secret-cat-audio">
+        <source src="audio.aac" type="audio/mpeg">
+    </audio>
+
+    <div class="background-gif"></div>
+    <div class="stars-container"><div class="stars-sm"></div><div class="stars-md"></div><div class="stars-lg"></div></div>
+
+    <div class="garland-border-container">
+        <div class="border-piece border-top"></div>
+        <div class="border-piece border-bottom"></div>
+        <div class="border-piece border-left"></div>
+        <div class="border-piece border-right"></div>
+    </div>
+
+    <ul class="light-rope">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div class="book" id="myBook">
+        <div class="cover-leaf">
+            <div class="page front-face">
+                <div class="ribbon-center"></div>
+                <div class="front-content">
+                    <div style="font-size: 7rem; filter: drop-shadow(0 0 10px #FFD700);">🎄</div>
+                    <h1>Feliz<br>Navidad</h1>
+                    <p style="font-size: 1.9rem; font-weight: bold; color: #fff4e6;">Para mi Amor...</p>
+                    <div class="click-hint">✨ Tóca para abrir ✨</div>
+                </div>
+            </div>
+            <div class="page back-face">
+                <img src="imagen.jpeg" alt="Nosotros">
+            </div>
+        </div>
+
+        <div class="page inside-right">
+            <div class="message-box">
+                <h2>Hola Mi Niña Hermosa</h2>
+                <p>¡¡Feliz Navidad, mi amor!!</p>
+                <p>Bueno te hice esta tarjetita navideña porque quería darte algo por navidad, algo especial y único como tú.</p>
+                <p>Desde que llegaste a mi vida, ahora todo esta lleno de felicidad en mi corazón. Eres el mejor regalo que la vida me ha dado. Estoy muy agradecido de que tu seas mi novia y espero que algun dia llegues a ser mi esposa hermosa.</p>
+                <p>Gracias por tu paciencia, por tus risas y por esos abrazos y besos que me hacen sentir amado.</p>
+                <p>Espero que nuestro amor siga creciendo con cada día que pasamos juntos.</p>
+                <p>Ya hasta llevamos mas de un año juntos, y espero que podamos cumplir muchos más, porque se que a tu lado voy a ser muy feliz, si aunque se acabe mi paciencia o quede todo mordido, pero prefiero todo eso que perderte y no volverte a ver.</p>
+                <p>Quiero que sepas que te amo con todo mi corazón. Porque desde la primera vez que te vi yo sabia que tu debias de ser mi novia, y ahora mi corazon late mas fuerte cuando estoy junto a ti</p>
+                <p>Prometo cuidarte, respetarte y hacerte feliz cada día del año nuevo que viene.</p>
+                <p>Que esta navidad y el año nuevo estén llenos de amor, alegría y momentos inolvidables para nosotros.</p>
+                <p>Te extraño mucho mi amor. Ya tengo muchas ganas de verte y poderte abrazar.</p>
+                <p>Siempre estaré aquí para ti, en las buenas y en las malas porque tu siempre vas a ser mi niña, mi princesa, el amor de mi vida.</p>
+                <br>
+                <p style="color:#c62828; font-weight:bold; font-size: 1.6rem;">¡Te Amo mucho mucho muchooo!</p>
+                <br><br>
+                <p style="font-size: 1rem; color: #888;">Por cierto puedes darle click al gatito. Te recomiendo usar audifonos.(de verdad usalos)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="snow-ground"></div>
+    
+    <img src="https://i.gifer.com/nS2.gif" class="cat-playing" id="cat-btn" alt="Gatito jugando">
+
+    <script>
+        // --- LÓGICA DE YOUTUBE ---
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtube-player-container', {
+                height: '0',
+                width: '0',
+                videoId: 'v9dwTm7xumM', 
+                playerVars: { 'autoplay': 0, 'controls': 0, 'loop': 1, 'playlist': 'v9dwTm7xumM' },
+                events: { 'onReady': onPlayerReady }
+            });
+        }
+        function onPlayerReady(event) { console.log("Música lista"); }
+
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        // --- LÓGICA DEL GATO SECRETO ---
+        const catBtn = document.getElementById('cat-btn');
+        const catAudio = document.getElementById('secret-cat-audio');
+
+        catBtn.addEventListener('click', () => {
+            // Reproducir sonido
+            catAudio.volume = 1.0; 
+            catAudio.currentTime = 0; // Reiniciar si ya estaba sonando
+            catAudio.play().catch(e => console.log("Error audio gato:", e));
+            
+            // Efecto visual extra (pequeño salto)
+            catBtn.style.transform = "translateY(-20px) scale(1.1)";
+            setTimeout(() => {
+                catBtn.style.transform = "translateY(0) scale(1)";
+            }, 200);
+        });
+
+        // --- LÓGICA DE LA CARTA ---
+        const book = document.getElementById('myBook');
+        let isOpen = false;
+
+        book.addEventListener('click', (e) => {
+            if (isOpen && e.target.closest('.message-box')) return;
+            toggleBook();
+        });
+
+        document.querySelector('.back-face').addEventListener('click', (e) => {
+             e.stopPropagation(); 
+             if(isOpen) toggleBook();
+        });
+        
+        function toggleBook() {
+            if (isOpen) {
+                book.classList.remove('open');
+                if(player && player.pauseVideo) player.pauseVideo();
+                isOpen = false;
+            } else {
+                book.classList.add('open');
+                if(player && player.playVideo) {
+                    player.setVolume(50); 
+                    player.playVideo();
+                }
+                isOpen = true;
+            }
+        }
+
+        // --- NIEVE ---
+        function createSnow() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 10;
+            snowflake.style.fontSize = size + 'px';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.animationDuration = Math.random() * 3 + 3 + 's';
+            if(Math.random() > 0.9) {
+                snowflake.style.fontSize = '40px';
+                snowflake.style.filter = 'blur(2px)';
+                snowflake.style.zIndex = '200'; 
+            } else { snowflake.style.zIndex = '0'; }
+            document.body.appendChild(snowflake);
+            setTimeout(() => { snowflake.remove(); }, 6000);
+        }
+        setInterval(createSnow, 150);
+    </script>
+</body>
+</html>
